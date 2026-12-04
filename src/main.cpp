@@ -8,8 +8,8 @@ class $modify(MyPlayLayer, PlayLayer) {
         int m_resetCount = 0;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontSave) {
-        if (!PlayLayer::init(level, useReplay, dontSave)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
         m_fields->m_resetCount = 0;
         return true;
     }
@@ -17,7 +17,6 @@ class $modify(MyPlayLayer, PlayLayer) {
     void resetLevel() {
         PlayLayer::resetLevel();
 
-        // En 2.2091 ya no se usa m_position, se usa getPositionX()
         if (m_player1 && m_player1->getPositionX() <= 1.0f) {
             m_fields->m_resetCount = 0;
         }
