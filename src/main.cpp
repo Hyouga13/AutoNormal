@@ -15,10 +15,10 @@ class $modify(MyPlayLayer, PlayLayer) {
     }
 
     void resetLevel() {
-
         PlayLayer::resetLevel();
 
-        if (m_player1 && m_player1->m_position.x <= 1.0f) {
+        // En 2.2091 ya no se usa m_position, se usa getPositionX()
+        if (m_player1 && m_player1->getPositionX() <= 1.0f) {
             m_fields->m_resetCount = 0;
         }
         if (m_isPracticeMode) {
