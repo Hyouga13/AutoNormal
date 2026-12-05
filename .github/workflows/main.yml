@@ -20,6 +20,10 @@ jobs:
           os: ubuntu-latest
           target: Android64
 
+        - name: Win64
+          os: windows-latest
+          target: Win64
+
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
 
